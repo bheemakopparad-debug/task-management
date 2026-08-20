@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Task - Task Manager{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+    <h1>Edit Task</h1>
+    <p class="text-muted mb-2">Update task details</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="title">Task Title *</label>
+            <input 
+                type="text" 
+                id="title" 
+                name="title" 
+                placeholder="Enter task title"
+                value="{{ task.title }}"
+                required
+                autofocus
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea 
+                id="description" 
+                name="description" 
+                placeholder="Add details about this task..."
+            >{{ task.description }}</textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    {% for value, label in status_choices %}
+                        <option value="{{ value }}" {% if task.status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="due_date">Due Date</label>
+                <input 
+                    type="date" 
+                    id="due_date" 
+                    name="due_date"
+                    value="{% if task.due_date %}{{ task.due_date|date:'Y-m-d' }}{% endif %}"
+                >
+            </div>
+        </div>
+
+        <div class="form-group text-muted" style="font-size: 0.9rem;">
+            <p>Created: {{ task.created_at|date:"M d, Y H:i" }}</p>
+            <p>Last updated: {{ task.updated_at|date:"M d, Y H:i" }}</p>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                ✓ Update Task
+            </button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary" style="flex: 1; text-align: center;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
